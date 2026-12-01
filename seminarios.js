@@ -38,6 +38,7 @@ const SEMINARIOS = [
   },
   {
     fecha: "2027-02-02",
+    hora: "11:00",
     titulo: "Pedidos demorados, otra forma de ver la logística desde Amberes",
     ponente: "Daniela Castaño",
     orcid: "0000-0003-1996-0100",
