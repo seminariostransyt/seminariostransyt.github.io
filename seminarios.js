@@ -34,5 +34,6 @@ const SEMINARIOS = [
     ponente: "Juan Sebastian Guzman",
     orcid: "0009-0001-4530-5364",
     afiliacion: "TRANSyT-UPM",
+    presentacion: "https://www.dropbox.com/scl/fi/0g2a9ur4n0roh1yui50v3/technical_note.pdf?rlkey=04js7tsvphl7hxpzj4f99tx9o&dl=0",
   },
 ];
