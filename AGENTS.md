@@ -78,6 +78,7 @@ El equipo envía los cambios con los bloques de `PLANTILLA.md`. Tradúcelos así
 | `DIAPOSITIVAS` | Añadir `presentacion` con el enlace de SharePoint al seminario indicado. |
 | `APLAZAR / CANCELAR` | Añadir `estado`. Si trae `Nueva fecha`, cambiar `fecha` y quitar `estado`. |
 | `ENLACE ONLINE` | Poner el enlace en la constante `ENLACE_ONLINE`. |
+| `FORMULARIO DE PROPUESTAS` | Poner el enlace en la constante `FORMULARIO` de `index.html` (sin `&embed=true`). |
 
 Si no encuentras el seminario al que se refiere un bloque, o falta un campo obligatorio
 (fecha, título o ponente), pregunta en vez de suponer.
@@ -108,10 +109,12 @@ Reglas para los datos:
   `index.html`: en el texto de `#proponer` y en la lista `CORREOS` del script del panel. Los
   mensajes preparados van a los dos a la vez y cada dirección tiene su botón Copiar. Para
   añadir o quitar un destinatario, cambia el texto y la lista `CORREOS`.
-- **Formulario de propuestas:** en `#proponer`, el botón **Rellenar el formulario** es un enlace
-  que abre el Microsoft Forms del centro **siempre en una pestaña nueva** (no incrustado). La
-  dirección está en la constante `FORMULARIO` del script del panel. El botón **Escribir un
-  correo** abre y cierra el panel de correo.
+- **Formulario de propuestas:** por ahora **desactivado**: la constante `FORMULARIO` del script del
+  panel está vacía y el botón **Rellenar el formulario** y la frase "Envía tu propuesta con el
+  formulario" no se muestran. Cuando el equipo dé el enlace nuevo de Microsoft Forms, ponlo en
+  `FORMULARIO`: aparecerá el botón (abre **siempre en una pestaña nueva**, nunca incrustado) y
+  "Escribir un correo" pasará a botón secundario. El botón **Escribir un correo** abre y cierra el
+  panel de correo.
 - **Panel de correo:** muestra los correos con botón Copiar y solo dos opciones,
   **Outlook o app de correo** (`mailto:`: abre Outlook en el ordenador y la app de correo en
   el móvil) y **Webmail UPM**
@@ -181,8 +184,9 @@ Reglas para los datos:
    - el cartel de la cabecera muestra el próximo seminario;
    - las dos tablas muestran los seminarios esperados en el orden correcto;
    - los enlaces nuevos (diapositivas, web del ponente) apuntan a donde deben.
-3. Si cambias la sección de propuestas, comprueba que "Rellenar el formulario" abre el
-   formulario en una pestaña nueva y pulsa "Escribir un correo" para revisar los enlaces generados.
+3. Si cambias la sección de propuestas, pulsa "Escribir un correo" para revisar los enlaces
+   generados y, si `FORMULARIO` tiene enlace, comprueba que "Rellenar el formulario" lo abre en
+   una pestaña nueva.
 
 ## Commits
 

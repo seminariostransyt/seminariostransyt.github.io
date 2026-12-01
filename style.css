@@ -315,3 +315,4 @@ footer { padding: 2.5rem 0 3rem; }
 .boton.secundario:hover { background: var(--azul); color: #fff; }
 a.boton:hover, a.boton:focus-visible { color: #fff; }
 a.boton.secundario:hover { color: #fff; }
+a.boton[hidden], [hidden].con-formulario, [hidden].sin-formulario { display: none; }

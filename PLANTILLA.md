@@ -84,3 +84,12 @@ DIAPOSITIVAS
 Seminario: 15/10/2026, Nombre Apellido
 Enlace de SharePoint: https://upm365.sharepoint.com/...
 ```
+
+## 6. Enlace del formulario de propuestas
+
+```
+FORMULARIO DE PROPUESTAS
+Enlace:
+```
+
+Activa el botón "Rellenar el formulario" en la sección de propuestas.

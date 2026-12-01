@@ -116,9 +116,9 @@ Comprueba que el enlace de SharePoint permite el acceso a quien quieras que lo v
 - **Formato:** 30 minutos de presentación + 20 de debate, y al terminar un café
 - **Lugar:** Biblioteca TRANSyT (ETSI Caminos, Canales y Puertos) y online
 - **Horario:** según el seminario
-- **Propuestas de seminarios:** daniela.castanoh@upm.es y dp.vnaranjo@upm.es, o con el formulario de Microsoft Forms
-  que se abre en la sección "Contactar para próximos seminarios" (su dirección está en la
-  constante `FORMULARIO` de `index.html`)
+- **Propuestas de seminarios:** daniela.castanoh@upm.es y dp.vnaranjo@upm.es. El formulario de Microsoft Forms está desactivado
+  hasta tener el enlace definitivo: cuando lo tengas, ponlo en la constante `FORMULARIO` de
+  `index.html` y aparecerá el botón "Rellenar el formulario"
 
 Para cambiar estos textos, edita `index.html`. El lugar que aparece en el calendario se
 cambia en `LUGAR_POR_DEFECTO` y la duración en `DURACION_MIN`, ambos en `seminarios.js`.

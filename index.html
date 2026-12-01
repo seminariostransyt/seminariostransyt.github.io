@@ -7,7 +7,7 @@
   <meta name="description" content="Ciclo de seminarios del Centro de Investigación del Transporte (TRANSyT) de la Universidad Politécnica de Madrid.">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=20261201e">
+  <link rel="stylesheet" href="style.css?v=20261201f">
 </head>
 <body>
 
@@ -112,8 +112,8 @@
           investigadores de otras universidades y centros como de investigadores y
           doctorandos de TRANSyT que quieran compartir un proyecto en desarrollo.
         </p>
-        <p>Envía tu propuesta con el formulario o escribe a <strong>daniela.castanoh@upm.es</strong> y
-          <strong>dp.vnaranjo@upm.es</strong> indicando:</p>
+        <p><span class="con-formulario" hidden>Envía tu propuesta con el formulario o escribe</span><span class="sin-formulario">Escribe</span>
+          a <strong>daniela.castanoh@upm.es</strong> y <strong>dp.vnaranjo@upm.es</strong> indicando:</p>
         <ul class="lista-propuesta">
           <li>Título provisional de la presentación</li>
           <li>Un breve resumen</li>
@@ -123,10 +123,10 @@
 
       <div class="proponer-accion">
         <div class="botones-proponer">
-          <a class="boton" id="btn-formulario" target="_blank" rel="noopener">
+          <a class="boton" id="btn-formulario" target="_blank" rel="noopener" hidden>
             <span data-i="formulario"></span>Rellenar el formulario
           </a>
-          <button type="button" class="boton secundario" id="btn-proponer" aria-expanded="false" aria-controls="panel-proponer">
+          <button type="button" class="boton" id="btn-proponer" aria-expanded="false" aria-controls="panel-proponer">
             <span data-i="correo"></span>Escribir un correo
           </button>
         </div>
@@ -160,8 +160,8 @@
     </div>
   </footer>
 
-  <script src="seminarios.js?v=20261201e"></script>
-  <script src="iconos.js?v=20261201e"></script>
+  <script src="seminarios.js?v=20261201f"></script>
+  <script src="iconos.js?v=20261201f"></script>
   <script>
     const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
     const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -356,8 +356,17 @@
       });
 
       // Formulario de Microsoft Forms para proponer un seminario
-      const FORMULARIO = "https://forms.office.com/Pages/ResponsePage.aspx?id=Xaj-aiPDcEK2naT7OSfCVJuC-UL0mlJIqFPyFPltE9VUMjhGVDA1QU1UT0g2QjMxQlpJV0NFR1hVQSQlQCN0PWcu";
-      document.getElementById("btn-formulario").href = FORMULARIO;   // se abre siempre en una pestaña nueva
+      // Dirección del formulario de propuestas (Microsoft Forms). Mientras esté vacía, el botón
+      // "Rellenar el formulario" y la mención al formulario no aparecen.
+      const FORMULARIO = "";
+      if (FORMULARIO) {
+        const bf = document.getElementById("btn-formulario");
+        bf.href = FORMULARIO;            // se abre siempre en una pestaña nueva
+        bf.hidden = false;
+        document.getElementById("btn-proponer").classList.add("secundario");
+        document.querySelector(".con-formulario").hidden = false;
+        document.querySelector(".sin-formulario").hidden = true;
+      }
 
       // "Escribir un correo" abre y cierra el panel de correo
       const btn = document.getElementById("btn-proponer");
