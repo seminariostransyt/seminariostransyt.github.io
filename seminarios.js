@@ -44,4 +44,11 @@ const SEMINARIOS = [
     orcid: "0000-0003-1996-0100",
     afiliacion: "TRANSyT-UPM",
   },
+  {
+    fecha: "2027-02-08",
+    hora: "11:00",
+    titulo: "Es difícil trabajar por cuatro personas",
+    ponente: "Rosa María Picon",
+    afiliacion: "TRANSyT-UPM",
+  },
 ];
