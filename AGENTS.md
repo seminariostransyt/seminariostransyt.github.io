@@ -108,7 +108,12 @@ Reglas para los datos:
   `index.html`: en el texto de `#proponer` y en la lista `CORREOS` del script del panel. Los
   mensajes preparados van a los dos a la vez y cada dirección tiene su botón Copiar. Para
   añadir o quitar un destinatario, cambia el texto y la lista `CORREOS`.
-- **Panel "Proponer un seminario":** muestra los correos con botón Copiar y solo dos opciones,
+- **Formulario de propuestas:** en `#proponer`, el botón **Rellenar el formulario** abre un panel
+  con el Microsoft Forms del centro incrustado (iframe, se carga al abrirlo) y un enlace para
+  abrirlo en una pestaña nueva. La dirección está en la constante `FORMULARIO` del script del
+  panel (sin `&embed=true`, que se añade solo). El botón **Escribir un correo** abre el panel de
+  correo. Solo puede haber un panel abierto a la vez.
+- **Panel de correo:** muestra los correos con botón Copiar y solo dos opciones,
   **Outlook o app de correo** (`mailto:`: abre Outlook en el ordenador y la app de correo en
   el móvil) y **Webmail UPM**
   (`https://www.upm.es/webmail_personal/`, Roundcube). No añadas Gmail ni Outlook web.

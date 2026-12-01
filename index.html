@@ -112,7 +112,8 @@
           investigadores de otras universidades y centros como de investigadores y
           doctorandos de TRANSyT que quieran compartir un proyecto en desarrollo.
         </p>
-        <p>Escribe a <strong>daniela.castanoh@upm.es</strong> y <strong>dp.vnaranjo@upm.es</strong> indicando:</p>
+        <p>Envía tu propuesta con el formulario o escribe a <strong>daniela.castanoh@upm.es</strong> y
+          <strong>dp.vnaranjo@upm.es</strong> indicando:</p>
         <ul class="lista-propuesta">
           <li>Título provisional de la presentación</li>
           <li>Un breve resumen</li>
@@ -122,9 +123,19 @@
       </div>
 
       <div class="proponer-accion">
-        <button type="button" class="boton" id="btn-proponer" aria-expanded="false" aria-controls="panel-proponer">
-          <span data-i="enviar"></span>Proponer un seminario
-        </button>
+        <div class="botones-proponer">
+          <button type="button" class="boton" id="btn-formulario" aria-expanded="false" aria-controls="panel-formulario">
+            <span data-i="formulario"></span>Rellenar el formulario
+          </button>
+          <button type="button" class="boton secundario" id="btn-proponer" aria-expanded="false" aria-controls="panel-proponer">
+            <span data-i="correo"></span>Escribir un correo
+          </button>
+        </div>
+
+        <div class="panel-formulario" id="panel-formulario" hidden>
+          <iframe id="iframe-formulario" title="Formulario para proponer un seminario" loading="lazy" allowfullscreen></iframe>
+          <a class="formulario-externo" id="formulario-externo" target="_blank" rel="noopener"><span data-i="externo"></span>Abrir el formulario en una pestaña nueva</a>
+        </div>
 
         <div class="panel-correo" id="panel-proponer" hidden>
           <p class="panel-titulo">Elige cómo quieres escribirnos. El mensaje se abrirá ya preparado con los destinatarios y el asunto.</p>
@@ -349,13 +360,23 @@
         document.getElementById("nota-webmail").hidden = false;
       });
 
-      const btn = document.getElementById("btn-proponer");
-      const panel = document.getElementById("panel-proponer");
-      btn.addEventListener("click", () => {
+      // Formulario de Microsoft Forms para proponer un seminario
+      const FORMULARIO = "https://forms.office.com/Pages/ResponsePage.aspx?id=Xaj-aiPDcEK2naT7OSfCVJuC-UL0mlJIqFPyFPltE9VUMjhGVDA1QU1UT0g2QjMxQlpJV0NFR1hVQSQlQCN0PWcu";
+      document.getElementById("formulario-externo").href = FORMULARIO;
+
+      // Los dos botones abren su panel; solo uno abierto a la vez
+      const paneles = [
+        [document.getElementById("btn-formulario"), document.getElementById("panel-formulario")],
+        [document.getElementById("btn-proponer"), document.getElementById("panel-proponer")],
+      ];
+      paneles.forEach(([btn, panel]) => btn.addEventListener("click", () => {
         const abrir = panel.hidden;
+        paneles.forEach(([b, p]) => { p.hidden = true; b.setAttribute("aria-expanded", "false"); });
         panel.hidden = !abrir;
         btn.setAttribute("aria-expanded", String(abrir));
-      });
+        const iframe = document.getElementById("iframe-formulario");
+        if (abrir && panel.id === "panel-formulario" && !iframe.src) iframe.src = FORMULARIO + "&embed=true";
+      }));
     })();
   </script>
 </body>
