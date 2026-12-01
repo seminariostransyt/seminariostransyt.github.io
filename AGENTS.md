@@ -160,6 +160,10 @@ Reglas para los datos:
   sin paso de compilación ni Jekyll. Mantenlo así.
 - Los scripts se cargan en este orden al final de `index.html`: `seminarios.js`,
   `iconos.js`, script en línea. No cambies el orden.
+- **Caché del navegador:** `index.html` carga `style.css`, `seminarios.js` e `iconos.js` con un
+  parámetro de versión (`?v=AAAAMMDD`). **Cada vez que cambies cualquiera de esos tres archivos,
+  actualiza la versión en los tres enlaces** con la fecha del día. Si no, los visitantes pueden
+  ver la página nueva con estilos, iconos o seminarios antiguos.
 - Iconos: en HTML estático usa `<span data-i="nombre"></span>`; en el JavaScript usa
   `ico("nombre")`. Para un icono nuevo, añade sus trazos SVG (viewBox 24×24, sin `<svg>`
   exterior) al objeto `ICONOS` de `iconos.js`.

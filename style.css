@@ -313,3 +313,5 @@ footer { padding: 2.5rem 0 3rem; }
 .botones-proponer { display: flex; flex-wrap: wrap; gap: .6rem; }
 .boton.secundario { background: #fff; color: var(--azul); box-shadow: inset 0 0 0 1px var(--azul); }
 .boton.secundario:hover { background: var(--azul); color: #fff; }
+a.boton:hover, a.boton:focus-visible { color: #fff; }
+a.boton.secundario:hover { color: #fff; }

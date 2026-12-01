@@ -125,6 +125,10 @@ cambia en `LUGAR_POR_DEFECTO` y la duración en `DURACION_MIN`, ambos en `semina
 
 ## Si un cambio no se ve
 
+- Al cambiar `seminarios.js`, `style.css` o `iconos.js`, actualiza también el número `?v=` de
+  sus enlaces en `index.html` (por ejemplo `?v=20270115`). Así los navegadores descargan la
+  versión nueva en lugar de usar la guardada.
+
 - Recarga la página sin caché con **Ctrl+F5**.
 - En la pestaña **Actions** del repositorio, comprueba que la publicación
   *pages build and deployment* terminó con ✔ verde.
