@@ -36,4 +36,11 @@ const SEMINARIOS = [
     afiliacion: "TRANSyT-UPM",
     presentacion: "https://www.dropbox.com/scl/fi/0g2a9ur4n0roh1yui50v3/technical_note.pdf?rlkey=04js7tsvphl7hxpzj4f99tx9o&dl=0",
   },
+  {
+    fecha: "2027-02-02",
+    titulo: "Pedidos demorados, otra forma de ver la logística desde Amberes",
+    ponente: "Daniela Castaño",
+    orcid: "0000-0003-1996-0100",
+    afiliacion: "TRANSyT-UPM",
+  },
 ];
