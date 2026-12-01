@@ -108,11 +108,10 @@ Reglas para los datos:
   `index.html`: en el texto de `#proponer` y en la lista `CORREOS` del script del panel. Los
   mensajes preparados van a los dos a la vez y cada dirección tiene su botón Copiar. Para
   añadir o quitar un destinatario, cambia el texto y la lista `CORREOS`.
-- **Formulario de propuestas:** en `#proponer`, el botón **Rellenar el formulario** abre un panel
-  con el Microsoft Forms del centro incrustado (iframe, se carga al abrirlo) y un enlace para
-  abrirlo en una pestaña nueva. La dirección está en la constante `FORMULARIO` del script del
-  panel (sin `&embed=true`, que se añade solo). El botón **Escribir un correo** abre el panel de
-  correo. Solo puede haber un panel abierto a la vez.
+- **Formulario de propuestas:** en `#proponer`, el botón **Rellenar el formulario** es un enlace
+  que abre el Microsoft Forms del centro **siempre en una pestaña nueva** (no incrustado). La
+  dirección está en la constante `FORMULARIO` del script del panel. El botón **Escribir un
+  correo** abre y cierra el panel de correo.
 - **Panel de correo:** muestra los correos con botón Copiar y solo dos opciones,
   **Outlook o app de correo** (`mailto:`: abre Outlook en el ordenador y la app de correo en
   el móvil) y **Webmail UPM**
@@ -178,8 +177,8 @@ Reglas para los datos:
    - el cartel de la cabecera muestra el próximo seminario;
    - las dos tablas muestran los seminarios esperados en el orden correcto;
    - los enlaces nuevos (diapositivas, web del ponente) apuntan a donde deben.
-3. Si cambias el panel de propuestas, pulsa "Proponer un seminario" y revisa los enlaces
-   generados.
+3. Si cambias la sección de propuestas, comprueba que "Rellenar el formulario" abre el
+   formulario en una pestaña nueva y pulsa "Escribir un correo" para revisar los enlaces generados.
 
 ## Commits
 

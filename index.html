@@ -118,24 +118,19 @@
           <li>Título provisional de la presentación</li>
           <li>Un breve resumen</li>
           <li>Fechas en las que tendrías disponibilidad</li>
-          <li>Si presentarías de forma presencial u online</li>
         </ul>
       </div>
 
       <div class="proponer-accion">
         <div class="botones-proponer">
-          <button type="button" class="boton" id="btn-formulario" aria-expanded="false" aria-controls="panel-formulario">
+          <a class="boton" id="btn-formulario" target="_blank" rel="noopener">
             <span data-i="formulario"></span>Rellenar el formulario
-          </button>
+          </a>
           <button type="button" class="boton secundario" id="btn-proponer" aria-expanded="false" aria-controls="panel-proponer">
             <span data-i="correo"></span>Escribir un correo
           </button>
         </div>
 
-        <div class="panel-formulario" id="panel-formulario" hidden>
-          <iframe id="iframe-formulario" title="Formulario para proponer un seminario" loading="lazy" allowfullscreen></iframe>
-          <a class="formulario-externo" id="formulario-externo" target="_blank" rel="noopener"><span data-i="externo"></span>Abrir el formulario en una pestaña nueva</a>
-        </div>
 
         <div class="panel-correo" id="panel-proponer" hidden>
           <p class="panel-titulo">Elige cómo quieres escribirnos. El mensaje se abrirá ya preparado con los destinatarios y el asunto.</p>
@@ -362,21 +357,16 @@
 
       // Formulario de Microsoft Forms para proponer un seminario
       const FORMULARIO = "https://forms.office.com/Pages/ResponsePage.aspx?id=Xaj-aiPDcEK2naT7OSfCVJuC-UL0mlJIqFPyFPltE9VUMjhGVDA1QU1UT0g2QjMxQlpJV0NFR1hVQSQlQCN0PWcu";
-      document.getElementById("formulario-externo").href = FORMULARIO;
+      document.getElementById("btn-formulario").href = FORMULARIO;   // se abre siempre en una pestaña nueva
 
-      // Los dos botones abren su panel; solo uno abierto a la vez
-      const paneles = [
-        [document.getElementById("btn-formulario"), document.getElementById("panel-formulario")],
-        [document.getElementById("btn-proponer"), document.getElementById("panel-proponer")],
-      ];
-      paneles.forEach(([btn, panel]) => btn.addEventListener("click", () => {
+      // "Escribir un correo" abre y cierra el panel de correo
+      const btn = document.getElementById("btn-proponer");
+      const panel = document.getElementById("panel-proponer");
+      btn.addEventListener("click", () => {
         const abrir = panel.hidden;
-        paneles.forEach(([b, p]) => { p.hidden = true; b.setAttribute("aria-expanded", "false"); });
         panel.hidden = !abrir;
         btn.setAttribute("aria-expanded", String(abrir));
-        const iframe = document.getElementById("iframe-formulario");
-        if (abrir && panel.id === "panel-formulario" && !iframe.src) iframe.src = FORMULARIO + "&embed=true";
-      }));
+      });
     })();
   </script>
 </body>
